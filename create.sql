@@ -1,5 +1,5 @@
 -- Created by Redgate Data Modeler (https://datamodeler.redgate-platform.com)
--- Last modification date: 2026-11-23 21:27:16.502
+-- Last modification date: 2026-11-26 15:11:43.913
 
 -- tables
 -- Table: Account
@@ -40,6 +40,15 @@ CREATE TABLE Creator (
     CONSTRAINT Creator_pk PRIMARY KEY (account_id)
 );
 
+-- Table: CreatorSubscription
+CREATE TABLE CreatorSubscription (
+    subscription_id int  NOT NULL,
+    subscription_date date  NOT NULL,
+    subscriber_account_id int  NOT NULL,
+    creator_account_id int  NOT NULL,
+    CONSTRAINT CreatorSubscription_pk PRIMARY KEY (subscription_id)
+);
+
 -- Table: Rankings
 CREATE TABLE Rankings (
     ranking_id int  NOT NULL,
@@ -55,8 +64,8 @@ CREATE TABLE Rankings (
     CONSTRAINT Rankings_pk PRIMARY KEY (ranking_id)
 );
 
--- Table: Restauarant
-CREATE TABLE Restauarant (
+-- Table: Restaurant
+CREATE TABLE Restaurant (
     restaurant_id int  NOT NULL,
     name text  NOT NULL,
     address text  NOT NULL,
@@ -65,7 +74,7 @@ CREATE TABLE Restauarant (
     neighborhood text  NOT NULL,
     city text  NOT NULL,
     state varchar(2)  NOT NULL,
-    CONSTRAINT Restauarant_pk PRIMARY KEY (restaurant_id)
+    CONSTRAINT Restaurant_pk PRIMARY KEY (restaurant_id)
 );
 
 -- foreign keys
@@ -88,7 +97,23 @@ ALTER TABLE Bookmark ADD CONSTRAINT Bookmark_Account
 -- Reference: Bookmark_Restauarant (table: Bookmark)
 ALTER TABLE Bookmark ADD CONSTRAINT Bookmark_Restauarant
     FOREIGN KEY (restaurant_id)
-    REFERENCES Restauarant (restaurant_id)  
+    REFERENCES Restaurant (restaurant_id)  
+    NOT DEFERRABLE 
+    INITIALLY IMMEDIATE
+;
+
+-- Reference: CreatorSubscription_Account (table: CreatorSubscription)
+ALTER TABLE CreatorSubscription ADD CONSTRAINT CreatorSubscription_Account
+    FOREIGN KEY (subscriber_account_id)
+    REFERENCES Account (account_id)  
+    NOT DEFERRABLE 
+    INITIALLY IMMEDIATE
+;
+
+-- Reference: CreatorSubscription_Creator (table: CreatorSubscription)
+ALTER TABLE CreatorSubscription ADD CONSTRAINT CreatorSubscription_Creator
+    FOREIGN KEY (creator_account_id)
+    REFERENCES Creator (account_id)  
     NOT DEFERRABLE 
     INITIALLY IMMEDIATE
 ;
@@ -112,7 +137,7 @@ ALTER TABLE Rankings ADD CONSTRAINT Rankings_Account
 -- Reference: Rankings_Restauarant (table: Rankings)
 ALTER TABLE Rankings ADD CONSTRAINT Rankings_Restauarant
     FOREIGN KEY (restaurant_id)
-    REFERENCES Restauarant (restaurant_id)  
+    REFERENCES Restaurant (restaurant_id)  
     NOT DEFERRABLE 
     INITIALLY IMMEDIATE
 ;

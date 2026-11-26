@@ -14,7 +14,7 @@ So That:  I can remember to look at restaurants recommended through conversation
 
 print(us)
 
-#show bookmarks (helper to print out current bookamrks)
+#show bookmarks (helper to print out current bookmarks)
 def show_bookmarks(account_id):
 
     cols = 'b.bookmark_id b.date_saved b.restaurant_id b.account_id'
