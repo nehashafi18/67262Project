@@ -75,7 +75,7 @@ def bookmark_restaurant(account_id, restaurant_id):
     show_bookmarks(account_id)
 
     conn.commit()
-# Hard Coded Test Rankings
+# Hard Coded Test Bookmarks
 
 bookmark_restaurant(1, 3)
 bookmark_restaurant(1, 3)

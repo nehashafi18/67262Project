@@ -9,3 +9,13 @@ ranking_id,score,labels,visit_date,notes,favorite_dishes,photos,rank_order,resta
 8,8.0,brunch,2026-10-05,good service,burger,photo8.jpg,1,2,4
 9,10.0,parents / family,2025-09-28,amazing food,burger,photo9.jpg,2,5,5
 10,8.0,trendy,2026-05-10,great portions,kadai paneer,photo10.jpg,3,3,5
+11,7.0,casual,2026-04-02,"decent food, average",naan,photo11.jpg,5,3,1
+12,8.5,date night,2024-02-05,great atomosphere,pasta,photo12.jpg,2,4,1
+13,9.0,family,2021-02-14,great service,tacos,photo13.jpg,3,5,1
+14,6.5,quick bite,2024-04-08,"ok food, long wait",noodles,photo14.jpg,8,1,2
+15,9.0,brunch,2026-05-17,great menu selection,pancakes,photo15.jpg,2,1,3
+16,10.0,special occasion ,2026-05-22,amazing experience,ravioli,photo16.jpg,1,2,4
+17,5.5,casual,2026-10-04,disappointing,burgers,photo17.jpg,9,3,1
+18,9.5,friends catching up,2026-11-18,large portions,dumplings,photo18.jpg,2,4,5
+19,10.0,date night,2025-12-31,great service,steak,photo19.jpg,1,5,2
+20,7.5,cheap eats,2025-12-28,good value for price,curry,photo20.jpg,5,1,5

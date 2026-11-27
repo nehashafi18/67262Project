@@ -10,7 +10,7 @@ CREATE database project;
 \copy Account(account_id, account_creation_date, email, password, phone_num, username, firstname, lastname, default_city) FROM 'data/account.csv' csv header;
 \copy Creator(stripe_id, referral_credits, account_id) FROM 'data/creator.csv' csv header;
 \copy Administrator(administrator_position, account_id) FROM 'data/administrator.csv' csv header;
-\copy Restauarant(restaurant_id, name, address, cuisine, price_level, neighborhood, city, state) FROM 'data/restaurant.csv' csv header;
+\copy Restaurant(restaurant_id, name, address, cuisine, price_level, neighborhood, city, state) FROM 'data/restaurant.csv' csv header;
 \copy Bookmark(bookmark_id, date_saved, restaurant_id, account_id) FROM 'data/bookmark.csv' csv header;
 \copy Rankings(ranking_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order, restaurant_id, account_id) FROM 'data/rankings.csv' csv header;
 \copy CreatorSubscription(subscription_id, subscription_date, subscriber_account_id, creator_account_id) FROM 'data/creatorsubscription.csv' csv header;
