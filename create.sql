@@ -1,5 +1,5 @@
 -- Created by Redgate Data Modeler (https://datamodeler.redgate-platform.com)
--- Last modification date: 2026-12-05 06:46:43.068
+-- Last modification date: 2026-12-05 17:43:12.579
 
 -- tables
 -- Table: Account
@@ -49,6 +49,14 @@ CREATE TABLE CreatorSubscription (
     CONSTRAINT CreatorSubscription_pk PRIMARY KEY (subscription_id)
 );
 
+-- Table: Friendship
+CREATE TABLE Friendship (
+    account_id int  NOT NULL,
+    friend_account_id int  NOT NULL,
+    date_connected date  NOT NULL,
+    CONSTRAINT Friendship_pk PRIMARY KEY (account_id,friend_account_id)
+);
+
 -- Table: Rankings
 CREATE TABLE Rankings (
     ranking_id int  NOT NULL,
@@ -71,7 +79,7 @@ CREATE TABLE Reservation (
     res_date date  NOT NULL,
     res_time time  NOT NULL,
     party_size int  NOT NULL,
-    is_booked boolean NOT NULL,
+    is_booked boolean  NOT NULL,
     CONSTRAINT Reservation_pk PRIMARY KEY (reservation_id)
 );
 
@@ -132,6 +140,22 @@ ALTER TABLE CreatorSubscription ADD CONSTRAINT CreatorSubscription_Creator
 -- Reference: Creator_Account (table: Creator)
 ALTER TABLE Creator ADD CONSTRAINT Creator_Account
     FOREIGN KEY (account_id)
+    REFERENCES Account (account_id)  
+    NOT DEFERRABLE 
+    INITIALLY IMMEDIATE
+;
+
+-- Reference: Friendship_Account (table: Friendship)
+ALTER TABLE Friendship ADD CONSTRAINT Friendship_Account
+    FOREIGN KEY (account_id)
+    REFERENCES Account (account_id)  
+    NOT DEFERRABLE 
+    INITIALLY IMMEDIATE
+;
+
+-- Reference: Friendship_Friend (table: Friendship)
+ALTER TABLE Friendship ADD CONSTRAINT Friendship_Friend
+    FOREIGN KEY (friend_account_id)
     REFERENCES Account (account_id)  
     NOT DEFERRABLE 
     INITIALLY IMMEDIATE

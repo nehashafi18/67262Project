@@ -1,0 +1,8 @@
+reservation_id,restaurant_id,res_date,res_time,party_size,is_booked
+1,1,4/23/2025,18:00:00,3,FALSE
+2,1,4/23/2025,18:30:00,4,FALSE
+3,1,4/23/2025,19:00:00,6,FALSE
+4,2,4/23/2025,20:00:00,6,FALSE
+5,2,4/23/2025,19:00:00,4,FALSE
+6,3,4/23/2025,20:00:00,2,FALSE
+7,4,4/23/2025,19:00:00,3,TRUE

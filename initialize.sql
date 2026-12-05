@@ -15,6 +15,7 @@ CREATE database project;
 \copy Rankings(ranking_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order, restaurant_id, account_id) FROM 'data/rankings.csv' csv header;
 \copy CreatorSubscription(subscription_id, subscription_date, subscriber_account_id, creator_account_id) FROM 'data/creatorsubscription.csv' csv header;
 \copy Reservation(reservation_id, restaurant_id, res_date, res_time, party_size, is_booked) FROM 'data/reservation.csv' csv header;
+\copy Friendship(account_id, friend_account_id, date_connected) FROM 'data/friendship.csv' csv header;
 
 CREATE OR REPLACE FUNCTION fn_remove_bookmark()
 RETURNS trigger
