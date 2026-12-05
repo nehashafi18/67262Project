@@ -1,5 +1,5 @@
 -- Created by Redgate Data Modeler (https://datamodeler.redgate-platform.com)
--- Last modification date: 2026-11-26 15:11:43.913
+-- Last modification date: 2026-12-05 06:46:43.068
 
 -- tables
 -- Table: Account
@@ -62,6 +62,17 @@ CREATE TABLE Rankings (
     restaurant_id int  NOT NULL,
     account_id int  NOT NULL,
     CONSTRAINT Rankings_pk PRIMARY KEY (ranking_id)
+);
+
+-- Table: Reservation
+CREATE TABLE Reservation (
+    reservation_id int  NOT NULL,
+    restaurant_id int  NOT NULL,
+    res_date date  NOT NULL,
+    res_time time  NOT NULL,
+    party_size int  NOT NULL,
+    is_booked boolean NOT NULL,
+    CONSTRAINT Reservation_pk PRIMARY KEY (reservation_id)
 );
 
 -- Table: Restaurant
@@ -136,6 +147,14 @@ ALTER TABLE Rankings ADD CONSTRAINT Rankings_Account
 
 -- Reference: Rankings_Restauarant (table: Rankings)
 ALTER TABLE Rankings ADD CONSTRAINT Rankings_Restauarant
+    FOREIGN KEY (restaurant_id)
+    REFERENCES Restaurant (restaurant_id)  
+    NOT DEFERRABLE 
+    INITIALLY IMMEDIATE
+;
+
+-- Reference: Reservation_Restaurant (table: Reservation)
+ALTER TABLE Reservation ADD CONSTRAINT Reservation_Restaurant
     FOREIGN KEY (restaurant_id)
     REFERENCES Restaurant (restaurant_id)  
     NOT DEFERRABLE 
