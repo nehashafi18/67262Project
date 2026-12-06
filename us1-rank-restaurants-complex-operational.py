@@ -54,23 +54,24 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
 
     if existing:
         ranking_id, old_order = existing
-        tmpl = '''
-        UPDATE Rankings
-        SET rank_order = rank_order - 1
-        WHERE account_id = %s
-              AND rank_order > %s
-              AND ranking_id<> %s
-'''
-        cmd = cur.mogrify(tmpl, (account_id, old_order, ranking_id))
-        print_cmd(cmd)
-        cur.execute(cmd)
-
-        tmpl = '''
-        UPDATE Rankings
-        SET rank_order = rank_order + 1
-        WHERE account_id = %s
-        AND rank_order >= %s
-        AND ranking_id <> %s
+        if rank_order < old_order:
+            tmpl = '''
+                UPDATE Rankings
+                SET rank_order = rank_order - 1
+                WHERE account_id = %s
+                    AND rank_order > %s
+                    AND ranking_id<> %s
+            '''
+            cmd = cur.mogrify(tmpl, (account_id, old_order, ranking_id))
+            print_cmd(cmd)
+            cur.execute(cmd)
+        elif rank_order > old_order:
+            tmpl = '''
+            UPDATE Rankings
+            SET rank_order = rank_order + 1
+            WHERE account_id = %s
+            AND rank_order >= %s
+            AND ranking_id <> %s
 '''
         cmd = cur.mogrify(tmpl, (account_id, rank_order, ranking_id))
         print_cmd(cmd)
@@ -101,7 +102,7 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
         INSERT INTO Rankings(ranking_id, restaurant_id, account_id,
                             score, labels, visit_date, notes, favorite_dishes,
                             photos, rank_order)
-        SELECT COALESCE(MAX(ranking_id), 0) + 1,%s, %s, %s, %s, %s, %s, %s, %s, %s, %s 
+        SELECT COALESCE(MAX(ranking_id), 0) + 1,%s, %s, %s, %s, %s, %s, %s, %s, %s
         FROM Rankings
         '''
         cmd = cur.mogrify(tmpl, (restaurant_id, account_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order))
