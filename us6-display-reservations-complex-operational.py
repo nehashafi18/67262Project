@@ -21,10 +21,10 @@ def show_reservations(restaurant_name):
 
     tmpl =  f'''
     SELECT {c(cols)}
-    FROM Reservation as r
-         JOIN Restaurant as rest ON rest.restaurant_id = r.restaurant_id
-    WHERE rest.name = %s
-    ORDER BY rest.name, r.res_date, r.res_time;
+      FROM Reservation as r
+           JOIN Restaurant as rest ON rest.restaurant_id = r.restaurant_id
+     WHERE rest.name = %s
+     ORDER BY rest.name, r.res_date, r.res_time;
 '''
     cmd = cur.mogrify(tmpl, (restaurant_name,))
     print_cmd(cmd)
@@ -39,6 +39,7 @@ def display_reservations(restaurant_name, party_size):
     show_reservations(restaurant_name)
 
     cols = 'rest.name r.res_date r.res_time r.party_size'
+    
     tmpl = f'''
     SELECT {c(cols)}
       FROM Reservation as r
@@ -54,11 +55,8 @@ def display_reservations(restaurant_name, party_size):
     rows = cur.fetchall()
     show_table( rows, cols )
 
-# User Input Test ** DO I NEED TO SHOW DATA BEFORE THIS POPS UP
-restaurant_name = input("Enter a restaurant name: ").strip()
-party_size = int(input("Enter your party size: "))
+    show_reservations(restaurant_name)
 
-display_reservations(restaurant_name, party_size)
 
 # Hard Coded Test Reservations
 

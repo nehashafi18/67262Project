@@ -1,0 +1,8 @@
+account_id,account_creation_date,email,password,phone_num,username,firstname,lastname,default_city
+1,2025-01-01,johnsmith@gmail.com,BlueSky!4821,4126773743,johnsmith2,John,Smith,Pittsburgh
+2,2026-02-06,sarahlee@gmail.com,CoffeeRiver927,4127539573,sarahlee5748,Sarah,Lee,Pittsburgh
+3,2024-05-23,mattjohnson@gmail.com,MapleTree852,5102374833,mattjohnson1,Matt,Johnson,San Francisco
+4,2023-03-21,emmawatson@gmail.com,SunsetCloud289,4847394734,emmawatson6,Emma,Watson,Los Angeles
+5,2022-07-08,emilycooper@gmail.com,OceanWave2833,3318483043,emilycooper25,Emily,Cooper,Chicago
+6,2022-01-01,davidbrown@gmail.com,HarborLight551,5102384839,davidbrown34,David,Brown,San Francisco
+7,2022-03-02,oliviapark@gmail.com,GraniteHill273,4843932842,oliviapark342,Olivia,Park,Los Angeles

@@ -10,7 +10,7 @@ SELECT * FROM Restaurant ORDER BY restaurant_id;
 SELECT * FROM Rankings ORDER BY ranking_id;
 
 \echo 'Account -> every user account registered in beli' 
-\echo 'account_id, account_creation_date, email, password, phone_num, username, firstname, lastname, default_city, account_privacy'
+\echo 'account_id, account_creation_date, email, password, phone_num, username, firstname, lastname, default_city'
 SELECT * FROM Account ORDER BY account_id;
 
 \echo 'Creator -> accounts that are creators'
@@ -30,6 +30,6 @@ SELECT * FROM Bookmark ORDER BY bookmark_id;
 SELECT * FROM Friendship ORDER BY account_id, friend_account_id;
 
 \echo 'Reservation -> reservations available at each restaurant'
-\echo 'reservation_id, res_date, res_time, party_size, restaurant_id'
+\echo 'reservation_id, restaurant_id, res_date, res_time, party_size, is_booked'
 SELECT * FROM Reservation ORDER BY reservation_id;
 

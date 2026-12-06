@@ -3,7 +3,7 @@ DROP database if EXISTS project;
 -- create it afresh
 CREATE database project;
 \c project
-\i create.SQL
+\i create.sql
 
 -- load the data
 

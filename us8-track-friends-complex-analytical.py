@@ -32,9 +32,11 @@ def show_friends():
     show_table( rows, cols )
 
 
-# display reservation details for a restaurant 
+# display how many users added friends within the first X amount of days on the app 
 def track_friends(days):
-    
+
+    show_friends()
+
     cols = 'users_added_friends_in_window total_users percent_of_users'
     tmpl = f'''
 
@@ -58,13 +60,9 @@ def track_friends(days):
     rows = cur.fetchall()
     show_table( rows, cols )
 
-# Show raw data 
-show_friends()
+    # Show raw data 
+    show_friends()
 
-# User Input Test 
-days = int(input("Enter a number of days: "))
-
-track_friends(days)
 
 # Hard Coded Test Friendships
 
