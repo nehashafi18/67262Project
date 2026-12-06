@@ -79,7 +79,7 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
                  WHERE account_id = %s
                        AND rank_order >= %s
                        AND rank_order < %s
-                       AND ranking_id <> %s
+                       AND ranking_id != %s
 
             '''
 
@@ -94,7 +94,7 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
              WHERE account_id = %s
                    AND rank_order >= %s
                    AND rank_order <= %s
-                   AND ranking_id <> %s
+                   AND ranking_id != %s
 '''
             cmd = cur.mogrify(tmpl, (account_id, old_order, rank_order, ranking_id))
             print_cmd(cmd)
