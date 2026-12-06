@@ -31,10 +31,30 @@ def show_rankings(account_id):
     rows = cur.fetchall()
     show_table( rows, cols )
 
+# show bookmarks (to verify trigger removed a bookmark once restaurant is ranked)
+def show_bookmarks(account_id):
+
+    cols = 'b.bookmark_id b.account_id b.restaurant_id r.name b.date_saved'
+
+    tmpl = f'''
+    SELECT {c(cols)}
+      FROM Bookmark AS b
+           JOIN Restaurant AS r ON r.restaurant_id = b.restaurant_id
+     WHERE b.account_id = %s
+     ORDER BY b.bookmark_id;
+'''
+    cmd = cur.mogrify(tmpl, (account_id,))
+    print_cmd(cmd)
+    cur.execute(cmd)
+    rows = cur.fetchall()
+    show_table( rows, cols )
+
+
 # ranking restaurants function: if restaurant already ranked... update, else insert
 def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order, amount_spent):
     
     show_rankings(account_id)
+    show_bookmarks(account_id)
 
     tmpl = '''
     SELECT ranking_id, rank_order
@@ -113,8 +133,10 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
         cur.execute(cmd)
 
     show_rankings(account_id)
+    show_bookmarks(account_id)
 
-    conn.commit()
+
+    
 # Hard Coded Test Rankings
 
 rank_restaurant(1, 4, 10, 'special occasion', '2026-11-20', 'incredible','ravioli', 'photo11.jpg', 1, 185)
