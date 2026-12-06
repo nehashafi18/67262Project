@@ -22,7 +22,7 @@ def show_bookmarks(account_id):
     tmpl =  f'''
 SELECT {c(cols)}
   FROM Bookmark as b
-       JOIN Restauarant as r ON b.restaurant_id = r.restaurant_id
+       JOIN Restaurant as r ON b.restaurant_id = r.restaurant_id
  WHERE b.account_id = %s
  ORDER BY b.date_saved DESC;
 '''
@@ -55,7 +55,7 @@ def bookmark_restaurant(account_id, restaurant_id):
     if existing:
         tmpl = '''
         DELETE FROM Bookmark
-         WHERE account_id = %s AND restaurant_id = '%s';
+         WHERE account_id = %s AND restaurant_id = %s;
 '''
         cmd = cur.mogrify(tmpl, (account_id, restaurant_id))
         print_cmd(cmd)
