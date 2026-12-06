@@ -71,7 +71,7 @@ def subscribe_unsubscribe_from_creator(account_id, creator_account_id):
         print_cmd(cmd)
         cur.execute(cmd)
 
-    # if restaurant is not already ranked by the user
+    # if user is not already subscribe to creator, subscribe to creator
     else:
         tmpl = '''
         INSERT INTO CreatorSubscription(subscription_id, subscription_date, subscriber_account_id, creator_account_id)
