@@ -140,5 +140,5 @@ def rank_restaurant(account_id, restaurant_id, score, labels, visit_date, notes,
 # Hard Coded Test Rankings
 
 rank_restaurant(1, 4, 10, 'special occasion', '2026-11-20', 'incredible','ravioli', 'photo11.jpg', 1, 185)
-
 rank_restaurant(3, 2, 9, 'casual', '2026-11-21', 'even better 2nd time','dosa', 'photo12.jpg', 1, 25)
+rank_restaurant(3, 4, 9, 'casual', '2026-12-06', 'good','everything', 'photo13.jpg', 4, 34)
