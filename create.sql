@@ -69,6 +69,7 @@ CREATE TABLE Rankings (
     rank_order int  NOT NULL,
     restaurant_id int  NOT NULL,
     account_id int  NOT NULL,
+    amount_spent decimal(6,2)  NOT NULL,
     CONSTRAINT Rankings_pk PRIMARY KEY (ranking_id)
 );
 

@@ -1,12 +1,12 @@
 
 \c project
 
-\echo 'Restaurant -> every restaunt in Beli' 
-\echo 'restuarant_id, name, address, cuisine, neighborhood, city, state, price_level'
+\echo 'Restaurant -> every restaurant in Beli' 
+\echo 'restaurant_id, name, address, cuisine, neighborhood, city, state, price_level'
 SELECT * FROM Restaurant ORDER BY restaurant_id;
 
 \echo 'Rankings -> user ranking for every restaurant visited' 
-\echo 'ranking_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order, restaurant_id, account_id'
+\echo 'ranking_id, score, labels, visit_date, notes, favorite_dishes, photos, rank_order, restaurant_id, account_id, amount_spent'
 SELECT * FROM Rankings ORDER BY ranking_id;
 
 \echo 'Account -> every user account registered in beli' 
@@ -18,17 +18,18 @@ SELECT * FROM Account ORDER BY account_id;
 SELECT * FROM Creator ORDER BY account_id;
 
 \echo 'Administrator -> accounts that are administrators'
-\echo 'adminsitrator_position, account_id'
+\echo 'administrator_position, account_id'
 SELECT * FROM Administrator ORDER BY account_id;
 
 \echo 'Bookmark -> restaurants a user saved to their want to try list'
 \echo 'bookmark_id, date_saved, restaurant_id, account_id'
 SELECT * FROM Bookmark ORDER BY bookmark_id;
 
+\echo 'Friendship -> pairs of users that are connected as friends and when they connected'
+\echo 'account_id, friend_account_id, date_connected'
+SELECT * FROM Friendship ORDER BY account_id, friend_account_id;
+
 \echo 'Reservation -> reservations available at each restaurant'
 \echo 'reservation_id, res_date, res_time, party_size, restaurant_id'
 SELECT * FROM Reservation ORDER BY reservation_id;
 
-\echo 'CreatorSubscription -> creators that individuals have subscribed to'
-\echo 'subscription_id, subscription_date, subscriber_account_id, creator_account_id'
-SELECT * FROM CreatorSubscription ORDER BY subscription_id;
